@@ -59,6 +59,10 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
   **Verified** (2026-12-04, pwsh 7 and 5.1). Introduced by the 1.1.1 change
   "revised Write-OZOProvider to use New-OZOLogger" (per CHANGELOG). Not
   fixed yet.
+- **README names the log tree wrongly:** it says "Services and Applications
+  Logs"; Event Viewer calls it "Applications and Services Logs". A docs fix
+  for Commela. **Verified** (Commela, 2026-12-05, while documenting
+  OZO-PowerShell-Script-Template).
 
 ## Hypotheses to test
 
