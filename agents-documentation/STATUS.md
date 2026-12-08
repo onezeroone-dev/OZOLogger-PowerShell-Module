@@ -1,37 +1,59 @@
 # Status: resume here
 
-Last handoff: 2026-12-04
+Last handoff: 2026-12-07
 
-The project is in **onboarding**. Agents had not worked on it before
-2026-12-04. Pshelly read the module, manifest, docs and demo script, ran
-PSScriptAnalyzer, and confirmed one regression with `New-WinEvent` faked
-(no real events written): `Write-OZOProvider` logs the module file name
-instead of the calling script's name. The repo has **no automated tests**,
-which is a critical gap for a module this many others depend on. No code or
-project docs have been changed.
+**OZOLogger 1.2.0 is finished and ready to release.** On 2026-12-07 Pshelly
+built a Pester suite, reviewed the code and fixed everything the human
+approved ([REVIEW-2026-12-07.md](REVIEW-2026-12-07.md), DECISIONS D3 to
+D5); Linny advised on the 4100 fallback; Commela rewrote the help, README
+and documentation pages; Lawra checked the notices ("clear with nits", nits
+fixed). The manifest is now UTF-8 with BOM (D4), the module folder carries
+LICENSE, and the repo has a `.gitattributes` (CRLF). Version 1.1.1 is
+skipped (D2).
+
+**Tests:** Contesta's official run on 2026-12-07: **Green and sound**,
+126 passed, 0 failed, 0 skipped, exit 0, on PS 7.6.10 and Windows
+PowerShell 5.1.26100.9818 (Pester 6.2.0), mutation-checked; no real events
+written. Audit: [TEST-AUDIT-2026-12-07.md](TEST-AUDIT-2026-12-07.md).
+Commands in [KNOWLEDGE.md](KNOWLEDGE.md#environment-and-commands).
 
 ## Blocker
 
-None.
+None. Private vulnerability reporting is on (confirmed 2026-12-07).
 
 ## Next steps
 
-1. Read the onboarding plan,
-   [plans/ozologger-powershell-module-onboarding-plan-1.md](plans/ozologger-powershell-module-onboarding-plan-1.md),
-   and confirm its scope with the human.
-2. Ask the human which version is on the PowerShell Gallery: the manifest
-   says 1.1.0 but CHANGELOG.md has a 1.1.1 entry (2026-Aug-16). The answer
-   decides the next version number.
-3. Do milestone M2 (initial code review), plan section B.
-4. Do milestone M4 (Pester suite), plan section D. It is CRITICAL.
-5. Do milestone M3 with Commela, plan section C.
+1. **merge-release** (ask the human first; it publishes a GitHub release):
+   squash-merge `development` into `main`, release `v1.2.0` titled
+   "Version 1.2.0", rebuild `development`. Draft the squash message from
+   the CHANGELOG 1.2.0 row.
+2. **The human** signs the module with OZO-Publish-PowerShell (after the
+   merge, so the line endings are final) and publishes 1.2.0 to the
+   PowerShell Gallery. Before publishing, a quick check that the package
+   includes `OZOLogger/LICENSE` (verified with `Compress-PSResource`;
+   `Publish-Module` inferred). Then mark the release in PLAN.md.
+3. **Later, in the AD lab (Linny):** confirm the 4100 template and the
+   30,000-character truncation on Windows Server 2025 (KNOWLEDGE,
+   Hypotheses).
+4. **Later:** dependents to check against 1.2.0: OZOFiles calls
+   `Write-OZOProvider` without declaring OZOLogger; OZO-AD-Windows-Enable-
+   BitLocker defines its own `Write-OZOProvider` (noted in its KNOWLEDGE).
+5. **Later, PaulBlart:** both logs let any signed-in user write events, so
+   OZOLogger events can be forged (REVIEW, "For a future security review").
+6. **Later, a 2.0.0 question:** `.Write()` console errors follow only the
+   global `$ErrorActionPreference` (S1); change only in a major version,
+   together with OZOTaskScheduler's logging redesign.
 
 ## Done but unverified
 
-- Nothing. No code changed.
+- The 4100 rendering and truncation on Windows Server 2025 (checked on
+  Windows 11 only).
+- That `Publish-Module` (PowerShellGet 2) packs `OZOLogger/LICENSE`.
+- The test runner's event-log canary has never fired for real (validated
+  against synthetic XML only).
 
 ## Open questions
 
-- Gallery version: 1.1.0 (manifest) or 1.1.1 (CHANGELOG)?
-- Should `OZOLogger-test.ps1` stay as a manual demo once a Pester suite
-  exists?
+- None blocking. Optional: rename `Documentation/OZOLogger Class.md` (the
+  space) to `OZOLogger.md` like OZOTaskScheduler's class pages? It would
+  break existing links.

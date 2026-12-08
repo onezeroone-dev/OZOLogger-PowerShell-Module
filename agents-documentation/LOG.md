@@ -2,6 +2,17 @@
 
 Newest first. Use 3–6 lines per session.
 
+## 2026-12-07
+
+- Agents: consultant, Pshelly, Linny, Commela, Lawra, Contesta
+- Pshelly built the Pester suite and reviewed the code; the human approved
+  the fix list (D3), the 4100 fallback design after Linny's advice (D5) and
+  UTF-8 manifests (D4). Found why v1.1.1 never reached the Gallery (D2).
+- Commela rewrote help, README and docs; Lawra cleared the notices with
+  nits (fixed); Contesta: Green and sound, 126/126 in both editions.
+- Added `.gitattributes`; private vulnerability reporting turned on by the
+  human. 1.2.0 ready for merge-release.
+
 ## 2026-12-04
 
 - Agents: consultant, Pshelly

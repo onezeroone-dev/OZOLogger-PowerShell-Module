@@ -11,15 +11,22 @@ Windows PowerShell 5.1 without writing real events.
 
 Legend: `[x]` done · `[~]` in progress · `[ ]` pending · `[-]` dropped
 
-- [~] **M1: Understand the project**: agents know the logging paths, the
-  console behaviour and the dependents. Onboarding docs written 2026-12-04.
+- [x] **M1: Understand the project**: agents know the logging paths, the
+  console behaviour and the dependents. Onboarding docs written 2026-12-04;
+  dependents mapped in REVIEW-2026-12-07.md.
   Plan:
   [plans/ozologger-powershell-module-onboarding-plan-1.md](plans/ozologger-powershell-module-onboarding-plan-1.md)
-- [ ] **M2: Initial code review**: Pshelly's findings, grouped must fix /
-  should fix / consider, agreed with the human (plan section B).
-- [ ] **M3: Comments and documentation pass with Commela** (plan section C).
-- [ ] **M4: Automated test suite**: CRITICAL, there are no automated tests
-  today; only a manual demo script (plan section D).
+- [x] **M2: Initial code review** (2026-12-07): Pshelly's findings in
+  [REVIEW-2026-12-07.md](REVIEW-2026-12-07.md), agreed with the human (D3
+  to D5) and fixed.
+- [x] **M3: Comments and documentation pass with Commela** (2026-12-07):
+  help, README (incl. "Where events go" and a privacy note), docs pages,
+  SECURITY.md; Lawra checked the notices.
+- [x] **M4: Automated test suite** (2026-12-07): Pester suite, 126 tests;
+  Contesta: Green and sound
+  ([TEST-AUDIT-2026-12-07.md](TEST-AUDIT-2026-12-07.md)).
+- [ ] **M5: Release 1.2.0**: merge-release, then the human signs and
+  publishes to the PowerShell Gallery.
 
 ## Plan variants
 

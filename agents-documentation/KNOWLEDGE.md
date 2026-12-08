@@ -11,8 +11,9 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
 
   Exit 0 only when the whole run passed; otherwise the number of failed
   tests, containers and blocks (at least 1). Add `-Output Detailed` for
-  per-test lines. **Verified** 2026-12-07 (Pshelly): 122 passed, 0 failed,
-  0 skipped, exit 0, on PS 7.6.10 and 5.1.26100 with Pester 6.2.0.
+  per-test lines. **Verified** 2026-12-07 (Contesta, official): 126 passed,
+  0 failed, 0 skipped, exit 0, on PS 7.6.10 and 5.1.26100.9818 with Pester
+  6.2.0.
 - **Test safety layers:** every test file mocks `New-WinEvent`
   (`-ModuleName OZOLogger`) fail-closed in its top-level `BeforeAll`, and
   mocks `Get-WinEvent` so the provider check never depends on the

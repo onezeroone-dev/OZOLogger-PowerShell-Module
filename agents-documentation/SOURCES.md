@@ -9,3 +9,7 @@
 | Onboarding probe (child pwsh 7 and 5.1, `New-WinEvent` faked) | 2026-12-04 | The `Write-OZOProvider` source-name regression | Current |
 | `Get-Command New-WinEvent` (local, pwsh 7) | 2026-12-04 | `-Payload` is positional (position 2), so the 4100 fallback call binds correctly | Current |
 | `~/.claude/skills/handoff/SKILL.md` | 2026-12-04 | Layout and rules for these files | Current |
+| Linny's read-only check of the 4100 template (`Get-WinEvent -ListProvider`, Windows 11 26300) | 2026-12-07 | Field names and rendering (ContextInfo, UserData, Payload), level Information; see REVIEW "C5" | Current (Server 2025 unchecked) |
+| `wevtutil gl` on both logs (Lawra) | 2026-12-07 | Default read/write access for interactive, service and batch logons; Event Log Readers read | Current (workstation defaults) |
+| [../../claude/global-projects/ozo-systems-automation/LICENCE-SWEEP-2026-12-07.md](../../claude/global-projects/ozo-systems-automation/LICENCE-SWEEP-2026-12-07.md) | 2026-12-07 | Licence notice texts and years | Current |
+| [TEST-AUDIT-2026-12-07.md](TEST-AUDIT-2026-12-07.md) | 2026-12-07 | Contesta's audit and mutation results | Current |

@@ -57,6 +57,7 @@ list, so keep it accurate and don't remove past contributors.
   1002, 4100) and the payload layout, and the console behaviour. Changes to
   console errors (`Write-Error` inside `Write`) affect every dependent
   module; check OZOTaskScheduler's tests before changing them.
-- **Tests:** once a suite exists, run it in pwsh 7 and Windows PowerShell
-  5.1 before every handoff that changed logic. Unit tests must never write
+- **Tests:** run the suite (KNOWLEDGE.md) in pwsh 7 and Windows PowerShell
+  5.1 before every handoff that changed logic; Contesta does the official
+  run before merges and releases. Unit tests must never write
   real events: fake `New-WinEvent`.
