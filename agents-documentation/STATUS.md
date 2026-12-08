@@ -43,7 +43,18 @@ None.
    review"). The standards tracker's Security column waits on this.
 5. **Later, a 2.0.0 question:** `.Write()` console errors follow only the
    global `$ErrorActionPreference` (S1); change only in a major version,
-   together with OZOTaskScheduler's logging redesign.
+   together with OZOTaskScheduler's logging redesign. Also (from
+   OZO-Publish-PowerShell, 2026-12-08): `Write`'s console `Write-Error`
+   (repo `OZOLogger/OZOLogger.psm1:87`, installed 1.1.0 `:39`) reads as a
+   crash of the calling script, prints an error record after the message
+   and adds to `$Error`. OZO-Publish-PowerShell works around it by turning
+   console output off for errors and writing a red host line itself
+   (its DECISIONS.md D6). Consider a red host line, or an opt-in option
+   for it, kept backwards compatible.
+6. **Stray tag `v.1.0.2`** (note the dot after `v`) is in this repo next to
+   the normal `v*` tags (found 2026-12-08 during OZO-Publish-PowerShell's
+   tag pinning). Ask the human whether to delete it; check first that
+   nothing (Gallery page, OZO-Lab pins, releases) refers to it.
 
 ## Done but unverified
 
