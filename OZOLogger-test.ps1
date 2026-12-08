@@ -1,3 +1,5 @@
+# Manual demonstration, not a test: it imports the repository copy of OZOLogger and writes six REAL events to the event log (and to the console).
+# Run it only on a lab computer. The automated unit tests are in Tests\; run Tests\Invoke-UnitTests.ps1 instead.
 Import-Module -Name (Join-Path -Path $PSScriptRoot -ChildPath "OZOLogger")
 
 $ozoLoggerObject = New-OZOLogger
