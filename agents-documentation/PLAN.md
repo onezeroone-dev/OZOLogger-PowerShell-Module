@@ -25,8 +25,9 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` pending · `[-]` dropped
 - [x] **M4: Automated test suite** (2026-12-07): Pester suite, 126 tests;
   Contesta: Green and sound
   ([TEST-AUDIT-2026-12-07.md](TEST-AUDIT-2026-12-07.md)).
-- [ ] **M5: Release 1.2.0**: merge-release, then the human signs and
-  publishes to the PowerShell Gallery.
+- [~] **M5: Release 1.2.0**: merged (PR #6) and GitHub release v1.2.0
+  created 2026-12-07; the human signs and publishes to the PowerShell
+  Gallery.
 
 ## Plan variants
 

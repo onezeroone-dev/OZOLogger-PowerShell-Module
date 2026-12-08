@@ -2,6 +2,13 @@
 
 Newest first. Use 3–6 lines per session.
 
+## 2026-12-07 (release)
+
+- Agents: consultant
+- Merged PR #6 (squash) and released v1.2.0:
+  https://github.com/onezeroone-dev/OZOLogger-PowerShell-Module/releases/tag/v1.2.0
+  `development` rebuilt from `main`. Next: the human signs and publishes.
+
 ## 2026-12-07
 
 - Agents: consultant, Pshelly, Linny, Commela, Lawra, Contesta

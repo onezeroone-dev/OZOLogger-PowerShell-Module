@@ -2,7 +2,7 @@
 
 Last handoff: 2026-12-07
 
-**OZOLogger 1.2.0 is finished and ready to release.** On 2026-12-07 Pshelly
+**OZOLogger 1.2.0 is released on GitHub (v1.2.0, 2026-12-07) and waits for the human to sign and publish it.** On 2026-12-07 Pshelly
 built a Pester suite, reviewed the code and fixed everything the human
 approved ([REVIEW-2026-12-07.md](REVIEW-2026-12-07.md), DECISIONS D3 to
 D5); Linny advised on the 4100 fallback; Commela rewrote the help, README
@@ -23,15 +23,16 @@ None. Private vulnerability reporting is on (confirmed 2026-12-07).
 
 ## Next steps
 
-1. **merge-release** (ask the human first; it publishes a GitHub release):
-   squash-merge `development` into `main`, release `v1.2.0` titled
-   "Version 1.2.0", rebuild `development`. Draft the squash message from
-   the CHANGELOG 1.2.0 row.
-2. **The human** signs the module with OZO-Publish-PowerShell (after the
-   merge, so the line endings are final) and publishes 1.2.0 to the
-   PowerShell Gallery. Before publishing, a quick check that the package
-   includes `OZOLogger/LICENSE` (verified with `Compress-PSResource`;
-   `Publish-Module` inferred). Then mark the release in PLAN.md.
+1. **The human** signs the module with OZO-Publish-PowerShell and publishes
+   1.2.0 to the PowerShell Gallery. GitHub release `v1.2.0` was created on
+   2026-12-07:
+   https://github.com/onezeroone-dev/OZOLogger-PowerShell-Module/releases/tag/v1.2.0
+   Before publishing, check the package includes `OZOLogger/LICENSE`
+   (`Compress-PSResource` verified it; `Publish-Module` inferred). Then
+   confirm with `Find-Module OZOLogger -RequiredVersion 1.2.0` and mark M5
+   done in PLAN.md.
+2. **After publishing:** OZO-Lab pins OZOLogger 1.1.0 (its KNOWLEDGE.md,
+   "Pins"); raising the pin is OZO-Lab's own next step.
 3. **Later, in the AD lab (Linny):** confirm the 4100 template and the
    30,000-character truncation on Windows Server 2025 (KNOWLEDGE,
    Hypotheses).
