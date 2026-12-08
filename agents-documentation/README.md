@@ -42,7 +42,11 @@ anyone new. Commela builds the credits in the repo's root README from this
 list, so keep it accurate and don't remove past contributors.
 
 - Claude (consultant): onboarding setup and coordination
-- Pshelly: PowerShell expert; onboarding plan
+- Pshelly: PowerShell expert; onboarding plan; 1.2.0 test suite, review
+  and code fixes (2026-12-07)
+- Linny: Senior Server Engineer; advice on the 4100 fallback (2026-12-07)
+- Commela: comments, help, README and documentation pages (2026-12-07)
+- Lawra: licensing and privacy review (2026-12-07)
 
 ## Project handoff rules
 
