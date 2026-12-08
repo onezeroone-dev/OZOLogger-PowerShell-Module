@@ -2,6 +2,12 @@
 
 Newest first. Use 3–6 lines per session.
 
+## 2026-12-08 (published)
+
+- Agents: consultant
+- The human signed and published 1.2.0 to the PowerShell Gallery;
+  `Find-Module OZOLogger` confirms 1.2.0.
+
 ## 2026-12-07 (release)
 
 - Agents: consultant
