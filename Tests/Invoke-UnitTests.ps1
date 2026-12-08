@@ -71,8 +71,8 @@ ForEach ($Search in @(
     } Catch {
         # Determine if the error is anything other than "no events found"
         If ($_.FullyQualifiedErrorId -notlike "NoMatchingEventsFound*") {
-            # Couldn't read the log (for example it doesn't exist on this computer); say so in the verbose stream
-            Write-Verbose -Message ("Could not search " + $Filter.LogName + ": " + $_.Exception.Message)
+            # Couldn't read the log (for example it doesn't exist on this computer); warn, because this safety check then didn't run for that log, without changing the exit code
+            Write-Warning -Message ("Could not search " + $Filter.LogName + " for events the tests may have written: " + $_.Exception.Message)
         }
     }
 }

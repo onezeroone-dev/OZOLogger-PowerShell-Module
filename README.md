@@ -110,7 +110,16 @@ An event can hold only about 64 KB, so a message over 30,000 characters is cut s
 
 ### What not to log
 
-Don't log passwords, keys, tokens or other secrets, and avoid personal data such as user names, user principal names (UPNs) and profile paths. Many users and services on a computer can read these logs, and they're often forwarded to central log servers.
+Don't log passwords, keys, tokens or other secrets. Log only the personal data a message needs, such as a user name, user principal name (UPN) or profile path, because these logs are widely readable. By default, both the `One Zero One/Operational` and `Microsoft-Windows-PowerShell/Operational` logs can be read by:
+
+- anyone signed in to the computer interactively
+- services
+- scheduled tasks
+- members of the Event Log Readers group
+
+Group Policy can change these defaults. Each event also records the account that ran the script.
+
+Logs are often forwarded to central log servers, where they may be kept longer than on the computer, so check that your organisation's retention and privacy rules cover them.
 
 ## Console output and errors
 
@@ -141,7 +150,7 @@ pwsh -NoProfile -File .\Tests\Invoke-UnitTests.ps1
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Tests\Invoke-UnitTests.ps1
 ```
 
-The script exits with 0 only when every test passes. It refuses to run in an elevated session, and fails the run if any test event reached a real event log. Add `-Output Detailed` to list every test. To install Pester, run `Install-Module -Name Pester -Scope CurrentUser -SkipPublisherCheck`.
+The script exits with 0 only when every test passes. It refuses to run in an elevated session, and fails the run if any test event reached a real event log. Add `-Output Detailed` to list every test. To install Pester, run `Install-Module -Name Pester -Scope CurrentUser -Force -SkipPublisherCheck`; `-Force` is needed beside the Pester 3.4.0 that comes with Windows.
 
 To check the code with [PSScriptAnalyzer](https://learn.microsoft.com/powershell/utility-modules/psscriptanalyzer/overview), run:
 
@@ -171,4 +180,6 @@ To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## Acknowledgements
 
-The 2026 review, tests and documentation of this module were developed with Claude (Anthropic) through Claude Code, working as a consultant alongside the agents Pshelly (PowerShell review and tests), Linny (Windows event log advice) and Commela (documentation). The maintainer directed and reviewed all of this work and remains responsible for it.
+The maintainer wrote versions 1.0.0 to 1.1.1.
+
+Version 1.2.0 of this module, including its code changes, tests and documentation, was developed with Claude (Anthropic) through Claude Code, working as a consultant alongside the agents Pshelly (PowerShell code and tests), Linny (Windows event log advice), Lawra (licensing and privacy review) and Commela (documentation). The consultant and the agents are Claude, run with different instructions. The maintainer directed and reviewed all of this work and remains responsible for it.

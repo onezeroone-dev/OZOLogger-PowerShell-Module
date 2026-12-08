@@ -1,6 +1,8 @@
 BeforeAll {
     # Load the module under test and read the manifest
     . (Join-Path -Path $PSScriptRoot -ChildPath "..\Support\Import-OZOLoggerUnderTest.ps1")
+    # Fail closed: every call to New-WinEvent in this file reaches a mock, never the real event log
+    Mock -ModuleName OZOLogger New-WinEvent { }
     $script:Manifest = Import-PowerShellDataFile -LiteralPath $OZOTestPsd1Path
     $script:ChangelogPath = (Resolve-Path -LiteralPath (Join-Path -Path $PSScriptRoot -ChildPath "..\..\CHANGELOG.md")).ProviderPath
     # Get the OZOLogger class from an instance, because the type isn't visible outside the module by name

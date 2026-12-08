@@ -45,6 +45,17 @@ Describe "OZOLogger class" {
             $script:Logger.Write($OZOTestMarker + " null level", $null)
             Should -Invoke New-WinEvent -ModuleName OZOLogger -Times 1 -Exactly -ParameterFilter { $Id -eq 1000 }
         }
+        It "writes an empty message for '<Description>' without throwing (M17)" -ForEach @(
+            @{ Description = "an empty string"; Message = "" }
+            @{ Description = "null"; Message = $null }
+        ) {
+            $script:Logger.SetConsoleOutput("off")
+            { $script:Logger.Write($Message, "Information") } | Should -Not -Throw
+            Should -Invoke New-WinEvent -ModuleName OZOLogger -Times 1 -Exactly
+            Should -Invoke New-WinEvent -ModuleName OZOLogger -Times 1 -Exactly -ParameterFilter { $ProviderName -eq "One Zero One" -and $Payload[1] -ceq "" }
+            @($script:Logger.Events).Count | Should -Be 1
+            $script:Logger.Events[0].Message | Should -BeExactly ""
+        }
         It "writes nothing to the pipeline" {
             $script:Logger.SetConsoleOutput("off")
             $Output = $script:Logger.Write($OZOTestMarker + " pipeline", "Information")
@@ -72,6 +83,18 @@ Describe "OZOLogger class" {
         It "still records the event in Events" {
             $script:Logger.Write($OZOTestMarker + " fallback events", "Warning")
             @($script:Logger.Events).Count | Should -Be 1
+        }
+        It "reports the provider failure once in the verbose stream, and nothing else (M16)" {
+            $SavedPreference = $global:VerbosePreference
+            Try {
+                $global:VerbosePreference = "Continue"
+                $Output = & { $script:Logger.Write($OZOTestMarker + " provider fails", "Information") } *>&1
+            } Finally {
+                $global:VerbosePreference = $SavedPreference
+            }
+            @($Output | Where-Object { $_ -is [System.Management.Automation.VerboseRecord] -and $_.Message -match "^OZOLogger could not write to the One Zero One provider" }).Count | Should -Be 1
+            @($Output | Where-Object { $_ -is [System.Management.Automation.VerboseRecord] -and $_.Message -match "^OZOLogger could not write to the event log" }).Count | Should -Be 0
+            @($Output | Where-Object { $_ -isnot [System.Management.Automation.VerboseRecord] }).Count | Should -Be 0
         }
     }
 
@@ -121,7 +144,9 @@ Describe "OZOLogger class" {
         It "checks for the provider once per import, not on every write" {
             $script:Logger.Write($OZOTestMarker + " check one", "Information")
             $script:Logger.Write($OZOTestMarker + " check two", "Warning")
-            (New-OZOLogger).Write($OZOTestMarker + " check three", "Error")
+            $Other = New-OZOLogger
+            $Other.SetConsoleOutput("off")
+            $Other.Write($OZOTestMarker + " check three", "Error")
             Should -Invoke Get-WinEvent -ModuleName OZOLogger -Times 1 -Exactly -ParameterFilter { $ListProvider -contains "One Zero One" }
         }
         It "writes straight to 4100, without trying the provider, when the provider is missing" {

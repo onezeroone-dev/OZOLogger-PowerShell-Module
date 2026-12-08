@@ -64,7 +64,7 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
   output. **Verified** by tests, 2026-12-07.
 - **Provider check (C5, D3):** private `Test-OZOLoggerProvider` calls
   `Get-WinEvent -ListProvider 'One Zero One'` once per module import and
-  caches the answer in ``. If missing,
+  caches the answer in `$script:OZOLoggerProviderAvailable`. If missing,
   the install hint goes to the verbose stream once per import (human's
   choice: no new output for existing scripts), and every event goes straight
   to `Microsoft-Windows-PowerShell` 4100 with payload `scriptName`,
@@ -75,7 +75,7 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
   mid-session isn't seen until the module is imported again. **Verified** by
   tests, 2026-12-07.
 - **Verbose visibility:** the hint and failures reach the console with
-  `Write-OZOProvider -Verbose` or a global `SilentlyContinue`; a caller's
+  `Write-OZOProvider -Verbose` or a global `$VerbosePreference = 'Continue'`; a caller's
   own `-Verbose` on its function does **not** reach a class `.Write()`
   call. **Verified** 2026-12-07 (pwsh 7 and 5.1).
 - **Size:** the event message is truncated to 30,000 characters ending in
@@ -96,7 +96,7 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
   'Stop'`) is recorded in OZOTaskScheduler's KNOWLEDGE.md, section "How
   OZOLogger errors behave". **Verified** there by Commela, 2026-12-03.
 - A class method's `Write-Error` ignores the caller's local
-  `Continue`; only the global one stops it.
+  `$ErrorActionPreference`; only the global one stops it.
   `Write-OZOProvider -ErrorAction` works. **Verified** 2026-12-07; tests pin
   it.
 
@@ -110,7 +110,7 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
   `OZOLogger.psm1:` while `New-OZOLogger` recorded `caller-script.ps1:`.
   **Verified** (2026-12-04, pwsh 7 and 5.1). Introduced by the 1.1.1 change
   "revised Write-OZOProvider to use New-OZOLogger" (per CHANGELOG). **Fixed**
-  2026-12-07 (F1): `Write-OZOProvider` takes `System.Management.Automation.InvocationInfo.ScriptName`
+  2026-12-07 (F1): `Write-OZOProvider` takes `$MyInvocation.ScriptName`
   itself, as 1.1.0 did; tests cover script and command-line callers.
 - **README names the log tree wrongly:** it says "Services and Applications
   Logs"; Event Viewer calls it "Applications and Services Logs". A docs fix

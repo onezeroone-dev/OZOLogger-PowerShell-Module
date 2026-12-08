@@ -62,6 +62,11 @@ Describe "Write-OZOProvider" {
             { Write-OZOProvider -Message ($OZOTestMarker + " both fail") -Level "Warning" -ErrorAction Stop } | Should -Not -Throw
             Should -Invoke New-WinEvent -ModuleName OZOLogger -Times 2 -Exactly
         }
+        It "shows the 'could not write to the event log' message with -Verbose when both providers fail (help example 4)" {
+            Mock -ModuleName OZOLogger New-WinEvent { throw [System.ArgumentException]::new("Simulated New-WinEvent failure.") }
+            $Output = Write-OZOProvider -Message ($OZOTestMarker + " both fail verbose") -Verbose 4>&1
+            @($Output | Where-Object { $_ -is [System.Management.Automation.VerboseRecord] -and $_.Message -match "^OZOLogger could not write to the event log: Simulated New-WinEvent failure" }).Count | Should -Be 1
+        }
         It "truncates a message over 30,000 characters (C5)" {
             Write-OZOProvider -Message ($OZOTestMarker + ("x" * 40000))
             Should -Invoke New-WinEvent -ModuleName OZOLogger -Times 1 -Exactly -ParameterFilter { $Payload[1].Length -eq 30000 -and $Payload[1].EndsWith(" [truncated]") }
