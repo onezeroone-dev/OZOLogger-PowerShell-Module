@@ -2,6 +2,12 @@
 
 Newest first. Use 3–6 lines per session.
 
+## 2026-12-08 (release v1.2.1)
+
+- Agents: consultant
+- Republish release: version bump, CHANGELOG row, Verified-Upgrade page updated with the OZO 1.9.0 pin (shared copy). No code change; unit suite passed in pwsh 7.6 and 5.1 (consultant run; Contesta skipped with the human's approval, no code change).
+- PR #7 squash-merged as 44e9551; released https://github.com/onezeroone-dev/OZOLogger-PowerShell-Module/releases/tag/v1.2.1. Immutable releases are on (the human). Next: the human publishes with OZO-Publish-PowerShell 2.0.0.
+
 ## 2026-12-08 (verified upgrade docs)
 
 - Agents: consultant, Pshelly, PaulBlart, Commela

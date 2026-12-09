@@ -2,6 +2,11 @@
 
 Last handoff: 2026-12-08
 
+**Latest release: v1.2.1** (2026-12-08, PR #7, squash commit 44e9551,
+https://github.com/onezeroone-dev/OZOLogger-PowerShell-Module/releases/tag/v1.2.1).
+Not on the Gallery yet: the human publishes it with OZO-Publish-PowerShell
+2.0.0 next. The text below predates it.
+
 **OZOLogger 1.2.0 is released and published.** GitHub release `v1.2.0`
 (2026-12-07) and the PowerShell Gallery (`Find-Module OZOLogger` reports
 1.2.0, published 2026-12-08, signed by the human). The 2026-12-07 work:
