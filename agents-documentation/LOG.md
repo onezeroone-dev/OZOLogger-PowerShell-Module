@@ -2,6 +2,26 @@
 
 Newest first. Use 3–6 lines per session.
 
+## 2026-12-08 (verified upgrade docs)
+
+- Agents: consultant, Pshelly, PaulBlart, Commela
+- Replaced the unsafe CHANGELOG upgrade steps with a tested, reviewed
+  `Documentation/Verified-Upgrade.md` (thumbprints, every file, dependencies,
+  installs exactly the checked files). Suite unchanged and passing.
+
+## 2026-12-08 (published)
+
+- Agents: consultant
+- The human signed and published 1.2.0 to the PowerShell Gallery;
+  `Find-Module OZOLogger` confirms 1.2.0.
+
+## 2026-12-07 (release)
+
+- Agents: consultant
+- Merged PR #6 (squash) and released v1.2.0:
+  https://github.com/onezeroone-dev/OZOLogger-PowerShell-Module/releases/tag/v1.2.0
+  `development` rebuilt from `main`. Next: the human signs and publishes.
+
 ## 2026-12-07
 
 - Agents: consultant, Pshelly, Linny, Commela, Lawra, Contesta

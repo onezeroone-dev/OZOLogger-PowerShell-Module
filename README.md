@@ -24,6 +24,8 @@ Install-Script -Name ozo-windows-event-log-provider-setup
 ozo-windows-event-log-provider-setup
 ```
 
+Upgrading from version 1.1.0 or earlier, which was signed with an older code-signing certificate, needs an extra step: follow [Verified upgrade across the code-signing certificate change](Documentation/Verified-Upgrade.md). The [upgrading notes in the change log](CHANGELOG.md#upgrading-from-version-110-or-earlier) explain why.
+
 ## Getting started
 
 For a single message, use `Write-OZOProvider`:
