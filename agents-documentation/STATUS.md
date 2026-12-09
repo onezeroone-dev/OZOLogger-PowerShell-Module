@@ -1,15 +1,22 @@
 # Status: resume here
 
-Last handoff: 2026-12-08
+Last handoff: 2026-12-08 (after the 1.2.1 republish)
 
-**Latest release: v1.2.1** (2026-12-08, PR #7, squash commit 44e9551,
-https://github.com/onezeroone-dev/OZOLogger-PowerShell-Module/releases/tag/v1.2.1).
-Not on the Gallery yet: the human publishes it with OZO-Publish-PowerShell
-2.0.0 next. The text below predates it.
+**OZOLogger 1.2.1 is released and on the PowerShell Gallery with every file
+signed** (2026-12-08: PR #7,
+https://github.com/onezeroone-dev/OZOLogger-PowerShell-Module/releases/tag/v1.2.1;
+published by the human with OZO-Publish-PowerShell 2.0.0). It replaces
+1.2.0, whose Gallery `OZOLogger.psd1` was unsigned (the publish tool's v1
+signed the wrong manifest). No module code change; it also ships
+`Documentation/Verified-Upgrade.md` (Commela's docs change, below). Checked
+independently: `-VerifyOnly` "Verified" (exit 0), and the Verified-Upgrade
+check passed every file (`.psd1` and `.psm1` signed by Sectigo
+`19427FB7...529D`). The page keeps the 1.2.0 pin so existing installs still
+pass. Immutable releases are on (the human, 2026-12-08). 1.2.1's suite:
+126 passed, exit 0 in pwsh 7.6 and 5.1 (the consultant's run; Contesta
+skipped with the human's approval, as nothing executable changed).
 
-**OZOLogger 1.2.0 is released and published.** GitHub release `v1.2.0`
-(2026-12-07) and the PowerShell Gallery (`Find-Module OZOLogger` reports
-1.2.0, published 2026-12-08, signed by the human). The 2026-12-07 work:
+**1.2.0** (GitHub 2026-12-07, Gallery 2026-12-08) carried the 2026-12-07 work:
 Pester suite, review and fixes
 ([REVIEW-2026-12-07.md](REVIEW-2026-12-07.md), DECISIONS D2 to D5),
 rewritten docs, licence notices, UTF-8 manifest, `.gitattributes`.
@@ -26,17 +33,9 @@ None.
 
 ## Next steps
 
-0. **Docs change on `development`, not on `main` (2026-12-08):** Commela
-   replaced the CHANGELOG's unsafe upgrade steps (they verified one download
-   and installed another, checked only `*.psm1` by CN, and used
-   `-SkipPublisherCheck`; PaulBlart's finding M2 in OZOFiles) with a pointer
-   to the new `Documentation/Verified-Upgrade.md`, written and tested by
-   Pshelly and reviewed by PaulBlart (shared source:
-   `~/Git/Orchestrator/claude/knowledge/verified-module-upgrade-public.md`). OZOLogger 1.2.0's published `.psd1` is unsigned, so the page pins its SHA-256.
-   Unit suite still passes in both editions (Commela's run). **Ask the
-   human:** merge to `main` without a Gallery release (docs only)?
 1. **OZO-Lab** pins OZOLogger 1.1.0 (OZO-Lab's KNOWLEDGE.md, "Pins");
-   raising it to 1.2.0 is OZO-Lab's own next step, not this repo's.
+   raising it to 1.2.1 is part of OZO Lab's pin review, not this repo's
+   work.
 2. **When the AD lab is back (Linny):** confirm the 4100 template and the
    30,000-character truncation on Windows Server 2025 (KNOWLEDGE,
    Hypotheses).
