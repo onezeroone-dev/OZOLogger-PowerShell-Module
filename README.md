@@ -182,6 +182,4 @@ To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## Acknowledgements
 
-The maintainer wrote versions 1.0.0 to 1.1.1.
-
-Version 1.2.0 of this module, including its code changes, tests and documentation, was developed with Claude (Anthropic) through Claude Code, working as a consultant alongside the agents Pshelly (PowerShell code and tests), Linny (Windows event log advice), Lawra (licensing and privacy review) and Commela (documentation). The consultant and the agents are Claude, run with different instructions. The maintainer directed and reviewed all of this work and remains responsible for it.
+The maintainer wrote versions 1.0.0 to 1.1.1 of this module. Version 1.2.0 and later were developed with Claude (Anthropic) through Claude Code. The maintainer directed and reviewed that work and remains responsible for the whole module.
