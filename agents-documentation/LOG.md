@@ -2,6 +2,14 @@
 
 Newest first. Use 3–6 lines per session.
 
+## 2026-12-25 (overnight security review and test gap)
+
+Agents: the consultant, PaulBlart (security review), Pshelly (I1 fix, MB1 test), Commela (README note, comments), Lawra (wording), Contesta (audit).
+- PaulBlart: no critical/high/medium; L1-L4 Low (forging Verified), I1-I8 Info. Review file SECURITY-REVIEW-2026-12-25.md.
+- Pshelly fixed I1 (surrogate split at truncation) with tests failing on 1.2.1 in both hosts; added Contesta's 30,001-character boundary test.
+- Contesta: Green and sound, 129 then 130 passed, 5.1 and 7, exit 0. Mutants MI1-MI7 (drop the decrement, index +1/-2, IsLowSurrogate, IsSurrogate, always decrement, decrement by 2) all killed; MB1 (`-gt ($Limit + 1)`) survived, then killed by the new test. Details: TEST-AUDIT-2026-12-07.md, "Rerun 2026-12-25".
+- README: "Telling genuine events from forged ones" (Commela, Lawra's rewording applied). Stray tag v.1.0.2 found to be the tag of the "Version 1.0.2" release: not touched.
+
 ## 2026-12-19 (README credit: Claude only)
 
 Agents: the consultant, Commela (README edit), Lawra (wording review).

@@ -11,9 +11,9 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
 
   Exit 0 only when the whole run passed; otherwise the number of failed
   tests, containers and blocks (at least 1). Add `-Output Detailed` for
-  per-test lines. **Verified** 2026-12-07 (Contesta, official): 126 passed,
-  0 failed, 0 skipped, exit 0, on PS 7.6.10 and 5.1.26100.9818 with Pester
-  6.2.0.
+  per-test lines. **Verified** 2026-12-25 (Contesta, official): 130 passed,
+  0 failed, 0 skipped, exit 0, on PS 7.6.11 and 5.1.26100.10248 with Pester
+  6.2.0 (2026-12-07: 126).
 - **Test safety layers:** every test file mocks `New-WinEvent`
   (`-ModuleName OZOLogger`) fail-closed in its top-level `BeforeAll`, and
   mocks `Get-WinEvent` so the provider check never depends on the
@@ -83,6 +83,21 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
   ` [truncated]` (ETW's 64 KB limit; oversized events were lost). The
   console and `Events` keep the full message. The exact headroom under
   64 KB is unverified. **Verified** by tests for the truncation itself.
+  Since 2026-12-25 (PaulBlart's I1, unreleased) the cut never splits a
+  surrogate pair: if the last kept character is the first half of one, the
+  result is 29,999 characters. Tests at `Tests/Unit/OZOLogger.Class.Tests.ps1`
+  `:206`, `:217`, `:225`, `:232` (30,001-character boundary).
+- **Event forging** (PaulBlart, 2026-12-25, Verified): any interactive,
+  batch or service logon (and AppContainer processes) can write events to
+  both logs with `New-WinEvent`, no module needed. Both channels are
+  `isolation: Application`, whose write ACL Windows ignores. Only
+  `Security/@UserID` and `Execution/@ProcessID` come from Windows. No OZO
+  code reads OZOLogger events back. Details and options:
+  [SECURITY-REVIEW-2026-12-25.md](SECURITY-REVIEW-2026-12-25.md) L1.
+- **Message content quirks** (PaulBlart, 2026-12-25): `%1`, `%2`, `%%n` in a
+  message are expanded when Windows displays the event (stored data
+  unchanged); a NUL cuts the rest of the event message; CR/LF and terminal
+  escape sequences pass through. All Low, proposals for the human (L2-L4).
 - **4100 template** (Linny, 2026-12-07): ContextInfo (%1, script name),
   UserData (%2, `Script output.`), Payload (%3, message); always level
   Information. **Verified on Windows 11 only; confirm on Windows Server 2025

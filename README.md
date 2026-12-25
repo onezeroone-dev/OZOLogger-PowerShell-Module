@@ -106,6 +106,22 @@ OZOLogger's fallback events, from the `Microsoft-Windows-PowerShell/Operational`
 
 The second filter has matched OZOLogger's fallback events since version 1.1.0, and keeps matching them.
 
+#### Telling genuine events from forged ones
+
+Any signed-in user, and sandboxed apps (AppContainer processes), can write events to both of these logs without OZOLogger, so an event that matches these filters and names an OZO script may be forged. The module can't prevent this; it's how these Windows logs work.
+
+The fields to check are the event's user (`Security/@UserID`, the **User** column in Event Viewer) and its process ID (`Execution/@ProcessID`). Windows fills them in from the account and process that wrote the event, not from the message. They tell a genuine event from a forged one only when the script runs as a different account from the person who might forge it, such as SYSTEM or a service account; an event written by a script running as the signed-in user looks the same as one that user forged.
+
+For scheduled tasks and other scripts that run as SYSTEM, this filter shows only events written by the SYSTEM account (security identifier `S-1-5-18`):
+
+```xml
+*[System[Provider[@Name='One Zero One'] and (EventID=1000 or EventID=1001 or EventID=1002) and Security[@UserID='S-1-5-18']]]
+```
+
+These are operational records, not a tamper-proof audit trail. Where you depend on them for troubleshooting or monitoring, forward them to a central collector with [Windows Event Forwarding](https://learn.microsoft.com/windows/security/operating-system-security/device-management/use-windows-event-forwarding-to-assist-in-intrusion-detection). A copy already forwarded stays on the collector even if the log on the computer fills up and its older events are overwritten; forged events are forwarded too, so check the user there as well.
+
+When Windows displays an event, for example on Event Viewer's **General** tab, it replaces `%1`, `%2` and `%%` followed by a number in the message with other text; the stored event data is unchanged. If a message includes text from elsewhere, such as a file name or display name, check the event's XML on the **Details** tab before relying on what it says.
+
 ### Long messages
 
 An event can hold only about 64 KB, so a message over 30,000 characters is cut short in the event and ends in ` [truncated]`. The console and the `OZOLogger` object's `Events` list keep the full message.

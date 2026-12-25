@@ -134,7 +134,7 @@ Function Test-OZOLoggerProvider {
 
 # ConvertTo-OZOLoggerEventMessage function
 Function ConvertTo-OZOLoggerEventMessage {
-    # Private, not exported; return the message, truncated to 30,000 characters ending in " [truncated]" if it is longer, because an event over the 64 KB ETW limit is lost
+    # Private, not exported; return the message, truncated to at most 30,000 characters ending in " [truncated]" if it is longer, without splitting a surrogate pair, because an event over the 64 KB ETW limit is lost
     # Parameters
     [CmdletBinding()]
     [OutputType([String])]
@@ -146,8 +146,15 @@ Function ConvertTo-OZOLoggerEventMessage {
     [String] $Suffix = " [truncated]"
     # Determine if the message is longer than the limit
     If ($Message.Length -gt $Limit) {
-        # Message is longer than the limit; return it truncated, with the suffix, at exactly the limit
-        return ($Message.Substring(0, ($Limit - $Suffix.Length)) + $Suffix)
+        # Message is longer than the limit; set the number of characters to keep so that, with the suffix, it is exactly the limit
+        [Int32] $KeepLength = ($Limit - $Suffix.Length)
+        # Determine if the last kept character is the first half of a surrogate pair, as most emoji are
+        If ([Char]::IsHighSurrogate($Message, ($KeepLength - 1))) {
+            # Last kept character is the first half of a surrogate pair; drop it so the pair isn't split, leaving the result one character under the limit
+            $KeepLength--
+        }
+        # Return the message truncated, with the suffix
+        return ($Message.Substring(0, $KeepLength) + $Suffix)
     }
     # Return the message unchanged; it is within the limit
     return $Message

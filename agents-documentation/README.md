@@ -47,7 +47,9 @@ list, so keep it accurate and don't remove past contributors.
 - Linny: Senior Server Engineer; advice on the 4100 fallback (2026-12-07)
 - Commela: comments, help, README and documentation pages (2026-12-07)
 - Lawra: licensing and privacy review (2026-12-07)
-- PaulBlart: review of the verified-upgrade procedure (2026-12-08)
+- PaulBlart: review of the verified-upgrade procedure (2026-12-08); first
+  security review (2026-12-25)
+- Contesta: test audits (2026-12-07, 2026-12-25)
 
 ## Project handoff rules
 

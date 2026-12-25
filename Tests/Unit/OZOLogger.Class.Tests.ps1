@@ -203,6 +203,38 @@ Describe "OZOLogger class" {
                 $ProviderName -eq "Microsoft-Windows-PowerShell" -and $Payload[2].Length -eq 30000 -and $Payload[2].EndsWith(" [truncated]")
             }
         }
+        It "doesn't split a surrogate pair at the cut: an emoji starting at index 29,987 is dropped whole, leaving 29,999 characters (I1)" {
+            # U+1F600 (an emoji) is a surrogate pair, the UTF-16 code units 0xD83D 0xDE00; build it at run time so this file stays ASCII
+            $Emoji = [Char]::ConvertFromUtf32(0x1F600)
+            $Head = $OZOTestMarker + ("x" * (29987 - $OZOTestMarker.Length))
+            $Text = $Head + $Emoji + ("x" * (40000 - $Head.Length - $Emoji.Length))
+            $Expected = $Head + " [truncated]"
+            $script:Logger.Write($Text, "Information")
+            Should -Invoke New-WinEvent -ModuleName OZOLogger -Times 1 -Exactly -ParameterFilter {
+                $Payload[1] -ceq $Expected -and $Payload[1].Length -eq 29999 -and -not [Char]::IsSurrogate($Payload[1], 29986)
+            }
+        }
+        It "keeps a whole surrogate pair that ends exactly at the cut (I1)" {
+            $Emoji = [Char]::ConvertFromUtf32(0x1F600)
+            $Head = $OZOTestMarker + ("x" * (29986 - $OZOTestMarker.Length)) + $Emoji
+            $Text = $Head + ("x" * (40000 - $Head.Length))
+            $Expected = $Head + " [truncated]"
+            $script:Logger.Write($Text, "Information")
+            Should -Invoke New-WinEvent -ModuleName OZOLogger -Times 1 -Exactly -ParameterFilter { $Payload[1] -ceq $Expected -and $Payload[1].Length -eq 30000 }
+        }
+        It "truncates a message without surrogates at exactly 29,988 characters plus ' [truncated]', as before (I1 boundary)" {
+            $Head = $OZOTestMarker + ("a" * (29987 - $OZOTestMarker.Length)) + "b"
+            $Text = $Head + ("c" * (40000 - $Head.Length))
+            $Expected = $Head + " [truncated]"
+            $script:Logger.Write($Text, "Information")
+            Should -Invoke New-WinEvent -ModuleName OZOLogger -Times 1 -Exactly -ParameterFilter { $Payload[1] -ceq $Expected -and $Payload[1].Length -eq 30000 }
+        }
+        It "truncates a message of exactly 30,001 characters to its first 29,988 characters plus ' [truncated]'" {
+            $Text = $OZOTestMarker + ("w" * (30001 - $OZOTestMarker.Length))
+            $Expected = $Text.Substring(0, 29988) + " [truncated]"
+            $script:Logger.Write($Text, "Information")
+            Should -Invoke New-WinEvent -ModuleName OZOLogger -Times 1 -Exactly -ParameterFilter { $Payload[1] -ceq $Expected -and $Payload[1].Length -eq 30000 }
+        }
         It "leaves a message of exactly 30,000 characters unchanged" {
             $Text = $OZOTestMarker + ("z" * (30000 - $OZOTestMarker.Length))
             $script:Logger.Write($Text, "Information")
