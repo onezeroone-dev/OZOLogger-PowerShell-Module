@@ -4,23 +4,18 @@ Last handoff: 2026-12-26 (1.2.2 built on `development`: GPL-3.0-only, D7; not re
 
 ## Resume here
 
-**1.2.2 is built, committed and pushed on `development` (2026-12-26), not
-released.** It holds I1, the README note and the GPL-3.0-only switch (D7);
-no other behaviour change. **Contesta: green and sound** (136 passed, 0
-failed, 0 skipped, exit 0 on 7.6.11 and 5.1, also `-NonInteractive`; PSSA
-0; 38 of 47 mutants killed). Report:
-`~/Git/Orchestrator/claude/reviews/2026-12-26-contesta-ozologger-1.2.2.md`.
+**Released: v1.2.2** (2026-12-26, PR #8, merge `09523a1`,
+https://github.com/onezeroone-dev/OZOLogger-PowerShell-Module/releases/tag/v1.2.2):
+I1, the README note and the GPL-3.0-only switch (D7). Contesta: green and
+sound (136 on 7.6.11 and 5.1; report
+`~/Git/Orchestrator/claude/reviews/2026-12-26-contesta-ozologger-1.2.2.md`).
+Lawra: fit to release. `development` is rebuilt from `main`.
 
-- **Release 1.2.2 on the human's go:** `merge-release`, the human signs and
-  publishes, the consultant verifies the package. The release notes say
-  the licence changed and that past releases keep GPL-2.0-only. The
-  CHANGELOG row is dated 2026-Dec-26: change it if the release is on
-  another day. Three OZO Lab script releases wait for this one.
-- **Suggested first, not blocking:** Lawra on the switch's wording, as for
-  OZO 1.11.0 and OZOFiles 1.4.0 (the report's "For Lawra": is "versions
-  1.2.1 and earlier remain GPL-2.0-only" right for 1.0.0 to 1.1.1, which
-  named "GPL version 2"? `Tests/Unit/Module.Tests.ps1:120` holds that
-  phrase).
+- **Not yet on the Gallery (as of the release):** the human signs and
+  publishes with OZO-Publish-PowerShell; the consultant then verifies the
+  package (`~/Git/Orchestrator/claude/knowledge/powershell-gallery-publishing.md`,
+  "Checking a release after the human publishes") and records it here.
+  Three OZO Lab script releases wait for it.
 - **Pshelly, low, before or after release** (the report, findings 1 to 4):
   a hollow README test (`Module.Tests.ps1:112-115`); the GPL-2 sweep
   doesn't recurse `OZOLogger/`, filters root files by extension and

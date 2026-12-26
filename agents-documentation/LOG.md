@@ -2,6 +2,10 @@
 
 Newest first. Use 3–6 lines per session.
 
+## 2026-12-26 (released v1.2.2)
+
+- Squash-merged PR #8 (merge `09523a1`); release https://github.com/onezeroone-dev/OZOLogger-PowerShell-Module/releases/tag/v1.2.2; `development` rebuilt from `main`. Lawra: fit to release. Not yet on the Gallery: the human signs and publishes, the consultant verifies.
+
 ## 2026-12-26 (1.2.2 built: GPL-3.0-only)
 
 Agents: the consultant, Pshelly (licence switch, version, tests), Contesta (audit).
