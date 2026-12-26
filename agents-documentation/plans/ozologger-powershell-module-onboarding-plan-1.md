@@ -1,6 +1,8 @@
 # OZOLogger PowerShell Module: onboarding plan (variant 1)
 
-Written by Pshelly, 2026-12-04. Status: selected (the onboarding plan).
+Status: **Done** 2026-12-07. M1 to M5 finished; later work is in STATUS.md.
+
+Written by Pshelly, 2026-12-04.
 
 OZOLogger is published to the PowerShell Gallery and is a dependency of
 OZOTaskScheduler, OZORegistry, OZO-Publish-PowerShell and (undeclared)

@@ -60,3 +60,36 @@ supersedes the old one, and note that in the old entry.
 - **Why:** restores the published 1.1.0 behaviour admins depend on, adds no
   new output to existing scripts, and stops losing oversized events.
   Details in [REVIEW-2026-12-07.md](REVIEW-2026-12-07.md), "C5".
+
+## D6: Security review fixes without behaviour change; the rest to the human (2026-12-25)
+
+- **Decision (consultant, overnight, under the human's standing rules for the
+  sweep):** from PaulBlart's review
+  ([SECURITY-REVIEW-2026-12-25.md](SECURITY-REVIEW-2026-12-25.md); no
+  critical, high or medium), fix only what changes nothing for operators:
+  I1 (truncation no longer splits a surrogate pair) and the README note on
+  forged events (L1 fix 1, wording checked by Lawra). L1 fix 2 (lock the
+  channel down), L2 (`%` expansion), L3 (NUL) and L4 (control characters)
+  would change event text or who can write, so they wait for the human.
+- **Alternatives:** fix L3 now (PaulBlart recommends it; it only stops data
+  loss, but it changes the event text); neutralise all control characters
+  behind an opt-in switch.
+- **Why:** backwards compatibility comes first, and a change to event text is
+  an operator-visible change the human decides.
+- **Revisit:** when the human decides L1-L4 (STATUS, "Open for the human"),
+  or at the 2.0.0 logging redesign.
+
+## D7: 1.2.2 is GPL-3.0-only and is released before the OZO Lab scripts that pin it (2026-12-26, the human)
+
+- **Decision:** release a GPL-3.0-only OZOLogger first; the three OZO Lab
+  host scripts (Implement-Prerequisites, Customize-ISOs, Create-VMs) then
+  require it by exact version. The version is 1.2.2, a patch: the I1
+  truncation fix, the README note and the licence. No behaviour change
+  beyond I1.
+- **Why:** the scripts are GPL-3.0-only and pin OZOLogger exactly, so a
+  GPL-2.0-only pin would hold the licence mix in place until three more
+  script releases.
+- **Not in it:** L2 to L4 and S1 still wait for 2.0.0 or an opt-in switch;
+  L1 is still the human's to decide.
+- **Plan:** `~/Git/Orchestrator/claude/plans/ozo-lab-exact-module-versions-plan-1.md`,
+  decision 8 and step 4a.

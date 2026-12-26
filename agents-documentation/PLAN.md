@@ -33,4 +33,4 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` pending · `[-]` dropped
 
 | Plan file | Status | Notes |
 |---|---|---|
-| `plans/ozologger-powershell-module-onboarding-plan-1.md` | Selected | Onboarding plan written by Pshelly, 2026-12-04 |
+| `plans/ozologger-powershell-module-onboarding-plan-1.md` | Done 2026-12-07 | Onboarding plan written by Pshelly, 2026-12-04 |

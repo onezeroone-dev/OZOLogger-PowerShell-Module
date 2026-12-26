@@ -11,9 +11,9 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
 
   Exit 0 only when the whole run passed; otherwise the number of failed
   tests, containers and blocks (at least 1). Add `-Output Detailed` for
-  per-test lines. **Verified** 2026-12-07 (Contesta, official): 126 passed,
-  0 failed, 0 skipped, exit 0, on PS 7.6.10 and 5.1.26100.9818 with Pester
-  6.2.0.
+  per-test lines. **Verified** 2026-12-26 (Contesta, official, 1.2.2): 136 passed,
+  0 failed, 0 skipped, exit 0, on PS 7.6.11 and 5.1.26100.10248 with Pester
+  6.2.0 (2026-12-25: 130; 2026-12-07: 126).
 - **Test safety layers:** every test file mocks `New-WinEvent`
   (`-ModuleName OZOLogger`) fail-closed in its top-level `BeforeAll`, and
   mocks `Get-WinEvent` so the provider check never depends on the
@@ -38,7 +38,7 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
   clean, Information level too. The ShouldProcess warning on
   `New-OZOLogger` is suppressed in code with a justification.
 - **Packaging:** `Compress-PSResource -Path .\OZOLogger -DestinationPath
-  <dir>` builds `OZOLogger.1.2.0.nupkg` locally without publishing; it
+  <dir>` builds `OZOLogger.<version>.nupkg` locally without publishing; it
   contains `LICENSE`, the .psd1 and the .psm1 (no `FileList` needed).
   **Verified** 2026-12-07 (PSResourceGet 1.2.1). That `Publish-Module`
   (PowerShellGet 2) packs the whole folder the same way is **Inferred**.
@@ -52,7 +52,8 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
 
 ## Architecture and key facts
 
-- Manifest `OZOLogger/OZOLogger.psd1`: version **1.2.0** (D2: 1.1.1 is
+- **Licence:** GPL-3.0-only from 1.2.2; 1.2.1 and earlier stay GPL-2.0-only (D7). Both `LICENSE` copies are held by a test to the LF-normalised SHA-256 `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986`. gnu.org was unreachable on 2026-12-26; Contesta matched that hash to the Internet Archive's capture of gnu.org's `gpl-3.0.txt` and to GNU coreutils' `COPYING`. The "no GPL-2" test skips CHANGELOG, `Tests/` and `agents-documentation/`.
+- Manifest `OZOLogger/OZOLogger.psd1`: version **1.2.2** since 2026-12-26 (was 1.2.0 when this was written; D2: 1.1.1 is
   skipped), `PowerShellVersion = '5.1'`, `CompatiblePSEditions` Desktop
   and Core, exports `New-OZOLogger` and `Write-OZOProvider`. The Gallery
   has 1.1.0 (2025-02-16), which is the baseline for backwards compatibility.
@@ -83,6 +84,21 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
   ` [truncated]` (ETW's 64 KB limit; oversized events were lost). The
   console and `Events` keep the full message. The exact headroom under
   64 KB is unverified. **Verified** by tests for the truncation itself.
+  Since 2026-12-25 (PaulBlart's I1, unreleased) the cut never splits a
+  surrogate pair: if the last kept character is the first half of one, the
+  result is 29,999 characters. Tests at `Tests/Unit/OZOLogger.Class.Tests.ps1`
+  `:206`, `:217`, `:225`, `:232` (30,001-character boundary).
+- **Event forging** (PaulBlart, 2026-12-25, Verified): any interactive,
+  batch or service logon (and AppContainer processes) can write events to
+  both logs with `New-WinEvent`, no module needed. Both channels are
+  `isolation: Application`, whose write ACL Windows ignores. Only
+  `Security/@UserID` and `Execution/@ProcessID` come from Windows. No OZO
+  code reads OZOLogger events back. Details and options:
+  [SECURITY-REVIEW-2026-12-25.md](SECURITY-REVIEW-2026-12-25.md) L1.
+- **Message content quirks** (PaulBlart, 2026-12-25): `%1`, `%2`, `%%n` in a
+  message are expanded when Windows displays the event (stored data
+  unchanged); a NUL cuts the rest of the event message; CR/LF and terminal
+  escape sequences pass through. All Low, proposals for the human (L2-L4).
 - **4100 template** (Linny, 2026-12-07): ContextInfo (%1, script name),
   UserData (%2, `Script output.`), Payload (%3, message); always level
   Information. **Verified on Windows 11 only; confirm on Windows Server 2025

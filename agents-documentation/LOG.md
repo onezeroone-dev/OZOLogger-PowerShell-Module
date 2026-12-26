@@ -2,6 +2,36 @@
 
 Newest first. Use 3–6 lines per session.
 
+## 2026-12-26 (1.2.2 built: GPL-3.0-only)
+
+Agents: the consultant, Pshelly (licence switch, version, tests), Contesta (audit).
+- The human: release a GPL-3.0-only OZOLogger before the OZO Lab scripts that pin it (D7). Version 1.2.2.
+- Pshelly: LICENSE (both copies), psm1 header, manifest, README, CHANGELOG row, six licence tests; suite 130 to 136. gnu.org unreachable; LICENSE taken from OZOFiles and checked by hash.
+- Contesta: green and sound; psm1 differs from 1.2.1's branch state only in header comments; 38/47 mutants killed, four low gaps (STATUS). Not released.
+
+## 2026-12-25 (overnight security review and test gap)
+
+Agents: the consultant, PaulBlart (security review), Pshelly (I1 fix, MB1 test), Commela (README note, comments), Lawra (wording), Contesta (audit).
+- PaulBlart: no critical/high/medium; L1-L4 Low (forging Verified), I1-I8 Info. Review file SECURITY-REVIEW-2026-12-25.md.
+- Pshelly fixed I1 (surrogate split at truncation) with tests failing on 1.2.1 in both hosts; added Contesta's 30,001-character boundary test.
+- Contesta: Green and sound, 129 then 130 passed, 5.1 and 7, exit 0. Mutants MI1-MI7 (drop the decrement, index +1/-2, IsLowSurrogate, IsSurrogate, always decrement, decrement by 2) all killed; MB1 (`-gt ($Limit + 1)`) survived, then killed by the new test. Details: TEST-AUDIT-2026-12-07.md, "Rerun 2026-12-25".
+- README: "Telling genuine events from forged ones" (Commela, Lawra's rewording applied). Stray tag v.1.0.2 found to be the tag of the "Version 1.0.2" release: not touched.
+
+## 2026-12-19 (README credit: Claude only)
+
+Agents: the consultant, Commela (README edit), Lawra (wording review).
+- Acknowledgements in the root README now credits Claude (Anthropic) and Claude Code only,
+  not individual agents (the human's decision; wording rules in Orchestrator
+  `claude/agents/commela.md`). Contributors below stays the internal record.
+- Documentation only; no tests run. Before a release, check the credit's versions
+  ("Version N was" versus "and later") still match.
+
+## 2026-12-08 (release v1.2.1)
+
+- Agents: consultant
+- Republish release: version bump, CHANGELOG row, Verified-Upgrade page updated with the OZO 1.9.0 pin (shared copy). No code change; unit suite passed in pwsh 7.6 and 5.1 (consultant run; Contesta skipped with the human's approval, no code change).
+- PR #7 squash-merged as 44e9551; released https://github.com/onezeroone-dev/OZOLogger-PowerShell-Module/releases/tag/v1.2.1. Immutable releases are on (the human). Next: the human publishes with OZO-Publish-PowerShell 2.0.0.
+
 ## 2026-12-08 (verified upgrade docs)
 
 - Agents: consultant, Pshelly, PaulBlart, Commela

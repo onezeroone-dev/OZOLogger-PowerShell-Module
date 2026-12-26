@@ -4,6 +4,7 @@ BeforeAll {
     # Fail closed: every call to New-WinEvent in this file reaches a mock, never the real event log
     Mock -ModuleName OZOLogger New-WinEvent { }
     $script:Manifest = Import-PowerShellDataFile -LiteralPath $OZOTestPsd1Path
+    $script:RepoRoot = (Resolve-Path -LiteralPath (Join-Path -Path $PSScriptRoot -ChildPath "..\..")).ProviderPath
     $script:ChangelogPath = (Resolve-Path -LiteralPath (Join-Path -Path $PSScriptRoot -ChildPath "..\..\CHANGELOG.md")).ProviderPath
     # Get the OZOLogger class from an instance, because the type isn't visible outside the module by name
     $script:LoggerType = (New-OZOLogger).GetType()
@@ -40,11 +41,24 @@ Describe "Module files" {
     It "sets strict mode in the .psm1" {
         (Get-Content -LiteralPath $OZOTestPsm1Path -Raw) | Should -Match '(?m)^Set-StrictMode -Version Latest\r?$'
     }
-    It "carries the GPL-2.0-only notice and SPDX identifier at the top of the .psm1" {
+    It "carries the GPL-3.0-only notice and SPDX identifier at the top of the .psm1" {
         $Head = @(Get-Content -LiteralPath $OZOTestPsm1Path -TotalCount 6)
         $Head[0] | Should -Match '^# Copyright \(C\) 2024-\d{4} Andy Lievertz$'
-        ($Head -join "`n") | Should -Match 'version 2 only \(GPL-2\.0-only\)'
-        $Head[5] | Should -BeExactly '# SPDX-License-Identifier: GPL-2.0-only'
+        ($Head -join "`n") | Should -Match 'version 3 only \(GPL-3\.0-only\)'
+        ($Head -join "`n") | Should -Match 'sections 15 and 16'
+        $Head[4] | Should -BeExactly '# https://www.gnu.org/licenses/gpl-3.0.html'
+        $Head[5] | Should -BeExactly '# SPDX-License-Identifier: GPL-3.0-only'
+    }
+    It "ships the unmodified GPL version 3 text as <_>" -ForEach @("LICENSE", "OZOLogger\LICENSE") {
+        # SHA-256 of https://www.gnu.org/licenses/gpl-3.0.txt, which has LF line endings; Git checks LICENSE out with CRLF
+        $Text = [System.IO.File]::ReadAllText((Join-Path -Path $script:RepoRoot -ChildPath $_)) -replace "`r`n", "`n"
+        $Sha256 = [System.Security.Cryptography.SHA256]::Create()
+        Try {
+            $Hash = [System.BitConverter]::ToString($Sha256.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($Text))) -replace "-", ""
+        } Finally {
+            $Sha256.Dispose()
+        }
+        $Hash | Should -Be "3972DC9744F6499F0F9B2DBF76696F2AE7AD8AF9B23DDE66D6AF86C9DFB36986"
     }
     It "ships a copy of the repository LICENSE in the module folder" {
         $ModuleLicense = Join-Path -Path (Split-Path -Path $OZOTestPsd1Path -Parent) -ChildPath "LICENSE"
@@ -71,9 +85,9 @@ Describe "Module manifest" {
     It "tags the module as Windows-only" {
         $script:Manifest.PrivateData.PSData.Tags | Should -Contain "Windows"
     }
-    It "states the copyright holder and GPL-2.0-only" {
-        $script:Manifest.Copyright | Should -Match '^Copyright \(C\) 2024-\d{4} Andy Lievertz\.'
-        $script:Manifest.Copyright | Should -Match 'GPL-2\.0-only'
+    It "states the copyright holder and GPL-3.0-only" {
+        $script:Manifest.Copyright | Should -Match '^Copyright \(C\) 2024-\d{4} Andy Lievertz\. Licensed under the GNU General Public License, version 3 only \(GPL-3\.0-only\)\.$'
+        $script:Manifest.PrivateData.PSData.LicenseUri | Should -BeExactly 'https://github.com/onezeroone-dev/OZOLogger-PowerShell-Module/blob/main/LICENSE'
     }
     It "has an explicit FunctionsToExport list with no wildcards" {
         @($script:Manifest.FunctionsToExport).Count | Should -BeGreaterThan 0
@@ -86,6 +100,36 @@ Describe "Module manifest" {
         $Versions = @(Get-Content -LiteralPath $script:ChangelogPath | Where-Object { $_ -match '^\|[^|]+\|(\d+\.\d+\.\d+)\|' } | ForEach-Object { [Version]$Matches[1] })
         $Versions.Count | Should -BeGreaterThan 0
         [Version]$script:Manifest.ModuleVersion | Should -Be ($Versions | Sort-Object -Descending | Select-Object -First 1)
+    }
+}
+
+Describe "Licence in the documentation" {
+    It "states the GPL-3.0-only licence, with a link to it, in the README" {
+        $Readme = Get-Content -LiteralPath (Join-Path -Path $script:RepoRoot -ChildPath "README.md") -Raw
+        $Readme | Should -Match 'version 3 only \(GPL-3\.0-only\)\]\(LICENSE\)'
+        $Readme | Should -Match 'sections 15 and 16'
+    }
+    It "says in the README that 1.2.2 is the first release under version 3, and that earlier ones keep version 2" {
+        $Readme = Get-Content -LiteralPath (Join-Path -Path $script:RepoRoot -ChildPath "README.md") -Raw
+        $Readme | Should -Match 'Version 1\.2\.2 is the first release under version 3; versions 1\.2\.1 and earlier were released under version 2 of the licence'
+    }
+    It "records the licence change in the CHANGELOG entry for 1.2.2" {
+        $Row = @(Get-Content -LiteralPath $script:ChangelogPath | Where-Object { $_ -match '^\|[^|]+\|1\.2\.2\|' })
+        $Row.Count | Should -Be 1
+        $Row[0] | Should -Match 'version 3 only \(GPL-3\.0-only\)'
+        $Row[0] | Should -Match '1\.2\.1 and earlier remain GPL-2\.0-only'
+    }
+    It "no longer names GPL-2.0-only as the licence in any shipped file" {
+        # Every file a release carries, except both LICENSE copies (checked by hash above) and the CHANGELOG (its rows are history)
+        $Files = @(Get-ChildItem -LiteralPath $script:RepoRoot -File | Where-Object { $_.Extension -in @(".md", ".ps1", ".psd1") -and $_.Name -ne "CHANGELOG.md" })
+        $Files += @(Get-ChildItem -LiteralPath (Join-Path -Path $script:RepoRoot -ChildPath "OZOLogger") -File | Where-Object { $_.Name -ne "LICENSE" })
+        $Files += @(Get-ChildItem -LiteralPath (Join-Path -Path $script:RepoRoot -ChildPath "Documentation") -File -Recurse)
+        # Guard against a search that found nothing to read
+        $Files.Count | Should -BeGreaterThan 8
+        ForEach ($File in $Files) {
+            $Text = Get-Content -LiteralPath $File.FullName -Raw
+            $Text | Should -Not -Match 'GPL-2|version 2 only|old-licenses|sections 11 and 12' -Because $File.FullName
+        }
     }
 }
 
