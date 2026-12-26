@@ -1,6 +1,32 @@
 # Status: resume here
 
-Last handoff: 2026-12-25 (overnight security review and test gap)
+Last handoff: 2026-12-26 (1.2.2 built on `development`: GPL-3.0-only, D7; not released)
+
+## Resume here
+
+**1.2.2 is built, committed and pushed on `development` (2026-12-26), not
+released.** It holds I1, the README note and the GPL-3.0-only switch (D7);
+no other behaviour change. **Contesta: green and sound** (136 passed, 0
+failed, 0 skipped, exit 0 on 7.6.11 and 5.1, also `-NonInteractive`; PSSA
+0; 38 of 47 mutants killed). Report:
+`~/Git/Orchestrator/claude/reviews/2026-12-26-contesta-ozologger-1.2.2.md`.
+
+- **Release 1.2.2 on the human's go:** `merge-release`, the human signs and
+  publishes, the consultant verifies the package. The release notes say
+  the licence changed and that past releases keep GPL-2.0-only. The
+  CHANGELOG row is dated 2026-Dec-26: change it if the release is on
+  another day. Three OZO Lab script releases wait for this one.
+- **Suggested first, not blocking:** Lawra on the switch's wording, as for
+  OZO 1.11.0 and OZOFiles 1.4.0 (the report's "For Lawra": is "versions
+  1.2.1 and earlier remain GPL-2.0-only" right for 1.0.0 to 1.1.1, which
+  named "GPL version 2"? `Tests/Unit/Module.Tests.ps1:120` holds that
+  phrase).
+- **Pshelly, low, before or after release** (the report, findings 1 to 4):
+  a hollow README test (`Module.Tests.ps1:112-115`); the GPL-2 sweep
+  doesn't recurse `OZOLogger/`, filters root files by extension and
+  misses "GPLv2" (`:124-131`); a BOM added to LICENSE passes (`:52-62`).
+- `Documentation/Verified-Upgrade.md:178` names 1.2.2, so its example
+  fails between the merge and the Gallery publish.
 
 ## Open for the human
 
@@ -31,7 +57,7 @@ Last handoff: 2026-12-25 (overnight security review and test gap)
 ## Where things stand
 
 OZOLogger **1.2.1** is released and on the Gallery (2026-12-08). On
-`development` since then (unreleased): PaulBlart's first security review
+`development` since then (unreleased; 1.2.2, above, adds the licence switch): PaulBlart's first security review
 (no critical, high or medium; four Low, eight Info), Pshelly's fix for **I1**
 (event-message truncation no longer splits a surrogate pair, e.g. an emoji:
 `OZOLogger/OZOLogger.psm1:147-157`), tests that fail on 1.2.1, a 30,001-

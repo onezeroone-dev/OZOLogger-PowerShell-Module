@@ -186,7 +186,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 Copyright (C) 2024-2026 Andy Lievertz.
 
-This module is free software, released under the [GNU General Public License, version 2 only (GPL-2.0-only)](LICENSE). It comes with no warranty, to the extent permitted by law; see sections 11 and 12 of the licence.
+This module is free software, released under the [GNU General Public License, version 3 only (GPL-3.0-only)](LICENSE). It comes with no warranty, to the extent permitted by law; see sections 15 and 16 of the licence. Version 1.2.2 is the first release under version 3; versions 1.2.1 and earlier were released under version 2 of the licence, and keep the licence they shipped with.
 
 ## Trademarks
 

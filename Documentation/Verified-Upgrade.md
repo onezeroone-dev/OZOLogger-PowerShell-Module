@@ -175,7 +175,7 @@ changed them.
 
 ```powershell
 $Name    = 'OZOLogger'
-$Version = '1.2.1'
+$Version = '1.2.2'
 $Save = Join-Path -Path $env:TEMP -ChildPath ('OZO-Verify-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $Save -ErrorAction Stop | Out-Null
 # PowerShellGet (Windows PowerShell 5.1 and PowerShell 7)

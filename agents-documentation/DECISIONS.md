@@ -78,3 +78,18 @@ supersedes the old one, and note that in the old entry.
   an operator-visible change the human decides.
 - **Revisit:** when the human decides L1-L4 (STATUS, "Open for the human"),
   or at the 2.0.0 logging redesign.
+
+## D7: 1.2.2 is GPL-3.0-only and is released before the OZO Lab scripts that pin it (2026-12-26, the human)
+
+- **Decision:** release a GPL-3.0-only OZOLogger first; the three OZO Lab
+  host scripts (Implement-Prerequisites, Customize-ISOs, Create-VMs) then
+  require it by exact version. The version is 1.2.2, a patch: the I1
+  truncation fix, the README note and the licence. No behaviour change
+  beyond I1.
+- **Why:** the scripts are GPL-3.0-only and pin OZOLogger exactly, so a
+  GPL-2.0-only pin would hold the licence mix in place until three more
+  script releases.
+- **Not in it:** L2 to L4 and S1 still wait for 2.0.0 or an opt-in switch;
+  L1 is still the human's to decide.
+- **Plan:** `~/Git/Orchestrator/claude/plans/ozo-lab-exact-module-versions-plan-1.md`,
+  decision 8 and step 4a.

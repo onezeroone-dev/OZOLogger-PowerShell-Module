@@ -2,6 +2,13 @@
 
 Newest first. Use 3–6 lines per session.
 
+## 2026-12-26 (1.2.2 built: GPL-3.0-only)
+
+Agents: the consultant, Pshelly (licence switch, version, tests), Contesta (audit).
+- The human: release a GPL-3.0-only OZOLogger before the OZO Lab scripts that pin it (D7). Version 1.2.2.
+- Pshelly: LICENSE (both copies), psm1 header, manifest, README, CHANGELOG row, six licence tests; suite 130 to 136. gnu.org unreachable; LICENSE taken from OZOFiles and checked by hash.
+- Contesta: green and sound; psm1 differs from 1.2.1's branch state only in header comments; 38/47 mutants killed, four low gaps (STATUS). Not released.
+
 ## 2026-12-25 (overnight security review and test gap)
 
 Agents: the consultant, PaulBlart (security review), Pshelly (I1 fix, MB1 test), Commela (README note, comments), Lawra (wording), Contesta (audit).

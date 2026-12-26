@@ -6,7 +6,7 @@
     # Script module or binary module file associated with this manifest.
     RootModule = 'OZOLogger.psm1'
     # Version number of this module.
-    ModuleVersion = '1.2.1'
+    ModuleVersion = '1.2.2'
     # Supported PSEditions
     CompatiblePSEditions = @('Desktop', 'Core')
     # ID used to uniquely identify this module
@@ -16,7 +16,7 @@
     # Company or vendor of this module
     CompanyName = 'One Zero One'
     # Copyright statement for this module
-    Copyright = 'Copyright (C) 2024-2026 Andy Lievertz. Licensed under the GNU General Public License, version 2 only (GPL-2.0-only).'
+    Copyright = 'Copyright (C) 2024-2026 Andy Lievertz. Licensed under the GNU General Public License, version 3 only (GPL-3.0-only).'
     # Description of the functionality provided by this module
     Description = 'Provides a simple way to log to the Windows Event Log from PowerShell scripts.'
     # Minimum version of the Windows PowerShell engine required by this module
