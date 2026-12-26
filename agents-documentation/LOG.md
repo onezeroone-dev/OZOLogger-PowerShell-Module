@@ -4,7 +4,7 @@ Newest first. Use 3–6 lines per session.
 
 ## 2026-12-26 (released v1.2.2)
 
-- Squash-merged PR #8 (merge `09523a1`); release https://github.com/onezeroone-dev/OZOLogger-PowerShell-Module/releases/tag/v1.2.2; `development` rebuilt from `main`. Lawra: fit to release. Not yet on the Gallery: the human signs and publishes, the consultant verifies.
+- Squash-merged PR #8 (merge `09523a1`); release https://github.com/onezeroone-dev/OZOLogger-PowerShell-Module/releases/tag/v1.2.2; `development` rebuilt from `main`. Lawra: fit to release. The human published it the same day; **On the PowerShell Gallery, signed and verified 2026-12-26 (the consultant, the public procedure from `Documentation/Verified-Upgrade.md` on `Save-Module -RequiredVersion 1.2.2`, 5.1, exit 0: every row Pass, manifest and module signed by `19427FB7...529D`; each signed file without its signature block, and `LICENSE`, equal to `git archive` of `v1.2.2`). The publishing tool's own `-VerifyOnly` wasn't run by the consultant.
 
 ## 2026-12-26 (1.2.2 built: GPL-3.0-only)
 

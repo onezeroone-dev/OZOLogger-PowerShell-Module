@@ -1,6 +1,6 @@
 # Status: resume here
 
-Last handoff: 2026-12-26 (1.2.2 built on `development`: GPL-3.0-only, D7; not released)
+Last handoff: 2026-12-26 (v1.2.2 released and on the Gallery, verified: GPL-3.0-only, D7)
 
 ## Resume here
 
@@ -11,11 +11,7 @@ sound (136 on 7.6.11 and 5.1; report
 `~/Git/Orchestrator/claude/reviews/2026-12-26-contesta-ozologger-1.2.2.md`).
 Lawra: fit to release. `development` is rebuilt from `main`.
 
-- **Not yet on the Gallery (as of the release):** the human signs and
-  publishes with OZO-Publish-PowerShell; the consultant then verifies the
-  package (`~/Git/Orchestrator/claude/knowledge/powershell-gallery-publishing.md`,
-  "Checking a release after the human publishes") and records it here.
-  Three OZO Lab script releases wait for it.
+- **On the PowerShell Gallery, signed and verified** 2026-12-26 (the consultant, the public procedure from `Documentation/Verified-Upgrade.md` on `Save-Module -RequiredVersion 1.2.2`, 5.1, exit 0: every row Pass, manifest and module signed by `19427FB7...529D`; each signed file without its signature block, and `LICENSE`, equal to `git archive` of `v1.2.2`). The publishing tool's own `-VerifyOnly` wasn't run by the consultant.
 - **Pshelly, low, before or after release** (the report, findings 1 to 4):
   a hollow README test (`Module.Tests.ps1:112-115`); the GPL-2 sweep
   doesn't recurse `OZOLogger/`, filters root files by extension and
